@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agritok — Platform Edukasi & Komunitas Pertanian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { inter: ['Inter', 'sans-serif'] },
+                    colors: {
+                        agritok: {
+                            green: '#16a34a',
+                            lime: '#65a30d',
+                            light: '#dcfce7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #0a0a0a; color: #fff; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .slide-in-right { animation: slideInRight 0.3s ease-out forwards; }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(22,163,74,0.4); }
+            50% { box-shadow: 0 0 40px rgba(22,163,74,0.6); }
+        }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-bg {
+            background: linear-gradient(90deg, transparent 0%, rgba(22,163,74,0.08) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+
+        .video-card:hover .video-overlay { opacity: 1; }
+        .video-card:hover .video-thumb { transform: scale(1.08); }
+        .video-card:hover { border-color: rgba(22,163,74,0.4); }
+
+        .category-tab.active {
+            background: linear-gradient(135deg, #16a34a, #65a30d);
+            color: #fff;
+        }
+
+        .sidebar-link.active {
+            background: rgba(22,163,74,0.12);
+            color: #4ade80;
+        }
+        .sidebar-link.active i { color: #4ade80; }
+        .sidebar-link:hover {
+            background: rgba(22,163,74,0.08);
+            color: #4ade80;
+        }
+
+        .bottom-nav-link.active { color: #4ade80; }
+
+        .modal-backdrop {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .video-player-container {
+            aspect-ratio: 9/16;
+            max-height: 85vh;
+        }
+
+        .chat-message-enter { animation: slideInRight 0.3s ease-out forwards; }
+
+        .typing-dot {
+            animation: typingBlink 1.4s infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBlink {
+            0%, 60%, 100% { opacity: 0.3; }
+            30% { opacity: 1; }
+        }
+
+        .grain-bg {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(22,163,74,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(101,163,13,0.05) 0%, transparent 50%);
+        }
+
+        .badge-glow {
+            box-shadow: 0 0 10px rgba(22,163,74,0.5);
+        }
+
+        @media (max-width: 768px) {
+            .video-player-container { max-height: 70vh; }
+        }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden grain-bg">
+
+    <!-- SPLASH -->
+    <div id="splash" class="fixed inset-0 z-[100] bg-black flex items-center justify-center transition-opacity duration-700">
+        <div class="text-center">
+            <div class="w-24 h-24 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-green-600 to-lime-600 flex items-center justify-center pulse-glow float-anim">
+                <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C7 7 7 12 12 22M12 22C17 17 17 12 12 2M5 14c2 4 5 6 7 8M19 14c-2 4-5 6-7 8M2 11c3 1 6 1 10 1M22 11c-3 1-6 1-10 1"/></svg>
+            </div>
+            <h1 class="text-4xl font-bold bg-gradient-to-r from-green-400 to-lime-400 bg-clip-text text-transparent">Agritok</h1>
+            <p class="text-neutral-500 text-sm mt-2">Belajar Bertani, Bersama Komunitas</p>
+            <div class="mt-8 w-52 h-1 bg-neutral-800 rounded-full mx-auto overflow-hidden">
+                <div id="loadBar" class="h-full bg-gradient-to-r from-green-600 to-lime-500 rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer" class="fixed top-6 right-6 z-[95] flex flex-col gap-3"></div>
+
+    <!-- CHAT NOTIFICATION BADGE (floating) -->
+    <div id="chatNotification" class="hidden fixed bottom-24 lg:bottom-6 right-6 z-50 bg-gradient-to-r from-green-600 to-lime-600 rounded-2xl shadow-2xl shadow-green-500/30 p-4 max-w-xs cursor-pointer hover:scale-105 transition-transform" onclick="openChat(); hideChatNotification()">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-white" id="chatNotifName">Grup Tani Jawa Barat</p>
+                <p class="text-xs text-green-100 truncate" id="chatNotifMsg">Pak Dedi: Siap panen besok pagi...</p>
+            </div>
+            <i data-lucide="x" class="w-4 h-4 text-white/70 hover:text-white" onclick="event.stopPropagation(); hideChatNotification()"></i>
+        </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="flex min-h-screen">
+
+        <!-- SIDEBAR - Desktop -->
+        <aside class="hidden lg:flex flex-col w-64 border-r border-neutral-800/50 bg-black/95 sticky top-0 h-screen z-40 shrink-0">
+            <div class="p-6 border-b border-neutral-800/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-green-600 to-lime-600 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C7 7 7 12 12 22M12 22C17 17 17 12 12 2M5 14c2 4 5 6 7 8M19 14c-2 4-5 6-7 8M2 11c3 1 6 1 10 1M22 11c-3 1-6 1-10 1"/></svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-green-400 to-lime-400 bg-clip-text text-transparent">Agritok</h1>
+                        <p class="text-[10px] text-neutral-500 tracking-wider uppercase">Edukasi & Komunitas</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="#" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200" data-section="foryou">
+                    <i data-lucide="home" class="w-5 h-5 text-neutral-400"></i>
+                    <span class="text-sm font-medium">Untuk Anda</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-400 transition-all duration-200" data-section="explore">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                    <span class="text-sm font-medium">Jelajahi</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-400 transition-all duration-200" data-section="following">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                    <span class="text-sm font-medium">Mengikuti</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center justify-between px-4 py-3 rounded-xl text-neutral-400 transition-all duration-200 cursor-pointer" onclick="openChat()">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="message-square" class="w-5 h-5"></i>
+                        <span class="text-sm font-medium">Chat Komunitas</span>
+                    </div>
+                    <span id="chatBadge" class="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">5</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-400 transition-all duration-200" data-section="saved">
+                    <i data-lucide="bookmark" class="w-5 h-5"></i>
+                    <span class="text-sm font-medium">Tersimpan</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-400 transition-all duration-200" data-section="myvideos">
+                    <i data-lucide="film" class="w-5 h-5"></i>
+                    <span class="text-sm font-medium">Video Saya</span>
+                </a>
+                 <a href="baruuuuuuuu.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-400 transition-all duration-200">
+                    <i data-lucide="film" class="w-5 h-5"></i>
+                    <span class="text-sm font-medium">Artikel</span>
+                </a>
+
+                <div class="pt-4 pb-2">
+                    <p class="text-[10px] text-neutral-600 uppercase tracking-widest px-4">Kategori</p>
+                </div>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-neutral-400 transition-all duration-200" data-category="teknik">
+                    <span class="text-base">🔧</span><span class="text-sm">Teknik Bertani</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-neutral-400 transition-all duration-200" data-category="panen">
+                    <span class="text-base">🌾</span><span class="text-sm">Tips Panen</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-neutral-400 transition-all duration-200" data-category="organik">
+                    <span class="text-base">🌿</span><span class="text-sm">Pertanian Organik</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-neutral-400 transition-all duration-200" data-category="ternak">
+                    <span class="text-base">🐄</span><span class="text-sm">Peternakan</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-neutral-400 transition-all duration-200" data-category="hidroponik">
+                    <span class="text-base">💧</span><span class="text-sm">Hidroponik</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-xl text-neutral-400 transition-all duration-200" data-category="alat">
+                    <span class="text-base">⚙️</span><span class="text-sm">Alat & Mesin</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-neutral-800/50">
+                <button onclick="openUploadModal()" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-green-600 to-lime-600 hover:from-green-500 hover:to-lime-500 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-green-500/20">
+                    <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                    <span>Upload Video</span>
+                </button>
+            </div>
+
+            <div class="p-4 border-t border-neutral-800/50">
+                <div class="flex items-center gap-3">
+                    <img src="https://picsum.photos/seed/agritok-user/80/80.jpg" class="w-10 h-10 rounded-full object-cover border-2 border-green-500/50" alt="Profile">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium truncate">Pak Tani Jaya</p>
+                        <p class="text-xs text-neutral-500">@paktanjaya</p>
+                    </div>
+                    <button class="text-neutral-500 hover:text-white transition-colors">
+                        <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 min-w-0">
+
+            <!-- TOP BAR -->
+            <header class="sticky top-0 z-30 bg-black/80 backdrop-blur-xl border-b border-neutral-800/50">
+                <div class="lg:hidden flex items-center justify-between px-4 py-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-green-600 to-lime-600 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C7 7 7 12 12 22M12 22C17 17 17 12 12 2M5 14c2 4 5 6 7 8M19 14c-2 4-5 6-7 8M2 11c3 1 6 1 10 1M22 11c-3 1-6 1-10 1"/></svg>
+                        </div>
+                        <h1 class="text-lg font-bold bg-gradient-to-r from-green-400 to-lime-400 bg-clip-text text-transparent">Agritok</h1>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="openSearchModal()" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-neutral-800 transition-colors">
+                            <i data-lucide="search" class="w-5 h-5 text-neutral-400"></i>
+                        </button>
+                        <button onclick="openChat()" class="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-neutral-800 transition-colors">
+                            <i data-lucide="message-square" class="w-5 h-5 text-neutral-400"></i>
+                            <span class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full">5</span>
+                        </button>
+                        <button onclick="openUploadModal()" class="w-9 h-9 flex items-center justify-center rounded-full bg-gradient-to-r from-green-600 to-lime-600">
+                            <i data-lucide="plus" class="w-5 h-5 text-white"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-4 px-6 py-3">
+                    <div class="flex-1 max-w-xl relative">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500"></i>
+                        <input id="searchInput" type="text" placeholder="Cari teknik bertani, tips panen, petani..." class="w-full bg-neutral-900 border border-neutral-800 rounded-xl pl-11 pr-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-green-500/50 focus:ring-1 focus:ring-green-500/20 transition-all" oninput="handleSearch(this.value)">
+                        <div id="searchDropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden shadow-2xl z-50"></div>
+                    </div>
+                    <button class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-neutral-900 border border-neutral-800 hover:border-green-500/30 transition-colors">
+                        <i data-lucide="bell" class="w-4 h-4 text-neutral-400"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-green-500 rounded-full"></span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 px-4 lg:px-6 py-3 overflow-x-auto scrollbar-hide" id="categoryTabs">
+                    <button class="category-tab active shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300" data-cat="all" onclick="filterCategory('all', this)">Semua</button>
+                    <button class="category-tab shrink-0 px-4 py-1.5 rounded-full text-sm font-medium bg-neutral-900 text-neutral-300 hover:bg-neutral-800 transition-all duration-300" data-cat="teknik" onclick="filterCategory('teknik', this)">🔧 Teknik Bertani</button>
+                    <button class="category-tab shrink-0 px-4 py-1.5 rounded-full text-sm font-medium bg-neutral-900 text-neutral-300 hover:bg-neutral-800 transition-all duration-300" data-cat="panen" onclick="filterCategory('panen', this)">🌾 Tips Panen</button>
+                    <button class="category-tab shrink-0 px-4 py-1.5 rounded-full text-sm font-medium bg-neutral-900 text-neutral-300 hover:bg-neutral-800 transition-all duration-300" data-cat="organik" onclick="filterCategory('organik', this)">🌿 Organik</button>
+                    <button class="category-tab shrink-0 px-4 py-1.5 rounded-full text-sm font-medium bg-neutral-900 text-neutral-300 hover:bg-neutral-800 transition-all duration-300" data-cat="ternak" onclick="filterCategory('ternak', this)">🐄 Peternakan</button>
+                    <button class="category-tab shrink-0 px-4 py-1.5 rounded-full text-sm font-medium bg-neutral-900 text-neutral-300 hover:bg-neutral-800 transition-all duration-300" data-cat="hidroponik" onclick="filterCategory('hidroponik', this)">💧 Hidroponik</button>
+                    <button class="category-tab shrink-0 px-4 py-1.5 rounded-full text-sm font-medium bg-neutral-900 text-neutral-300 hover:bg-neutral-800 transition-all duration-300" data-cat="alat" onclick="filterCategory('alat', this)">⚙️ Alat & Mesin</button>
+                </div>
+            </header>
+
+            <!-- VIDEO GRID -->
+            <section class="p-4 lg:p-6 pb-24 lg:pb-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-xl lg:text-2xl font-semibold tracking-tight" id="sectionTitle">Untuk Anda</h2>
+                        <p class="text-neutral-500 text-sm mt-1">Video pertanian pilihan sesuai minatmu</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="gridViewBtn" onclick="setView('grid')" class="w-9 h-9 flex items-center justify-center rounded-lg bg-neutral-900 border border-neutral-800 text-white transition-colors">
+                            <i data-lucide="grid-3x3" class="w-4 h-4"></i>
+                        </button>
+                        <button id="listViewBtn" onclick="setView('list')" class="w-9 h-9 flex items-center justify-center rounded-lg bg-transparent text-neutral-500 hover:text-white transition-colors">
+                            <i data-lucide="list" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="videoGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 lg:gap-4"></div>
+
+                <div id="emptyState" class="hidden text-center py-20">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-neutral-900 flex items-center justify-center">
+                        <i data-lucide="video-off" class="w-8 h-8 text-neutral-600"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-neutral-400">Tidak ada video ditemukan</h3>
+                    <p class="text-neutral-600 text-sm mt-2">Coba kategori atau kata kunci lain</p>
+                </div>
+
+                <div class="text-center mt-8" id="loadMoreSection">
+                    <button onclick="loadMoreVideos()" class="px-8 py-3 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-green-500/30 text-sm font-medium text-neutral-300 hover:text-white transition-all duration-300">
+                        Muat Lebih Banyak
+                    </button>
+                </div>
+            </section>
+
+            <!-- STATS -->
+            <section class="px-4 lg:px-6 pb-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
+                    <div class="bg-neutral-900/50 border border-neutral-800/50 rounded-2xl p-5 shimmer-bg">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+                                <i data-lucide="video" class="w-5 h-5 text-green-500"></i>
+                            </div>
+                        </div>
+                        <p class="text-2xl font-semibold">12.5K</p>
+                        <p class="text-xs text-neutral-500 mt-1">Video Edukasi</p>
+                    </div>
+                    <div class="bg-neutral-900/50 border border-neutral-800/50 rounded-2xl p-5 shimmer-bg">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-lime-500/10 flex items-center justify-center">
+                                <i data-lucide="users" class="w-5 h-5 text-lime-500"></i>
+                            </div>
+                        </div>
+                        <p class="text-2xl font-semibold">45.8K</p>
+                        <p class="text-xs text-neutral-500 mt-1">Petani Aktif</p>
+                    </div>
+                    <div class="bg-neutral-900/50 border border-neutral-800/50 rounded-2xl p-5 shimmer-bg">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-emerald-500"></i>
+                            </div>
+                        </div>
+                        <p class="text-2xl font-semibold">520+</p>
+                        <p class="text-xs text-neutral-500 mt-1">Kabupaten/Kota</p>
+                    </div>
+                    <div class="bg-neutral-900/50 border border-neutral-800/50 rounded-2xl p-5 shimmer-bg">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center">
+                                <i data-lucide="message-circle" class="w-5 h-5 text-teal-500"></i>
+                            </div>
+                        </div>
+                        <p class="text-2xl font-semibold">89.2K</p>
+                        <p class="text-xs text-neutral-500 mt-1">Diskusi Komunitas</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-xl border-t border-neutral-800/50">
+        <div class="flex items-center justify-around py-2 px-2">
+            <button class="bottom-nav-link active flex flex-col items-center gap-1 py-1 px-3" onclick="switchMobileTab('home', this)">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-[10px]">Beranda</span>
+            </button>
+            <button class="bottom-nav-link flex flex-col items-center gap-1 py-1 px-3 text-neutral-500" onclick="switchMobileTab('explore', this)">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+                <span class="text-[10px]">Jelajahi</span>
+            </button>
+            <button onclick="openUploadModal()" class="flex items-center justify-center w-12 h-8 rounded-lg bg-gradient-to-r from-green-600 to-lime-600 -mt-3 shadow-lg shadow-green-500/20">
+                <i data-lucide="plus" class="w-5 h-5 text-white"></i>
+            </button>
+            <button class="bottom-nav-link flex flex-col items-center gap-1 py-1 px-3 text-neutral-500 relative" onclick="switchMobileTab('chat', this); openChat()">
+                <i data-lucide="message-square" class="w-5 h-5"></i>
+                <span class="text-[10px]">Chat</span>
+                <span class="absolute top-0 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+            </button>
+            <button class="bottom-nav-link flex flex-col items-center gap-1 py-1 px-3 text-neutral-500" onclick="switchMobileTab('profile', this)">
+                <i data-lucide="user" class="w-5 h-5"></i>
+                <span class="text-[10px]">Profil</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- VIDEO PLAYER MODAL -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/90 modal-backdrop" onclick="closeVideoModal()"></div>
+        <div class="relative h-full flex items-center justify-center p-2 lg:p-6">
+            <button onclick="closeVideoModal()" class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-neutral-800/80 hover:bg-neutral-700 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="relative flex flex-col lg:flex-row items-center gap-4 max-w-5xl w-full max-h-full">
+                <div class="video-player-container relative bg-neutral-900 rounded-2xl overflow-hidden w-full max-w-sm lg:max-w-md flex-shrink-0">
+                    <iframe
+                        id="modalYoutube"
+                        class="w-full h-full"
+                        src=""
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+                        <div class="flex items-center gap-2 mb-2">
+                            <img id="modalAvatar" src="" class="w-9 h-9 rounded-full border-2 border-green-500/50 object-cover" alt="">
+                            <div>
+                                <p id="modalAuthor" class="text-sm font-medium"></p>
+                                <p id="modalLocation" class="text-xs text-neutral-400"></p>
+                            </div>
+                            <button class="ml-auto px-3 py-1 rounded-full bg-green-500 text-black text-xs font-semibold hover:bg-green-400 transition-colors">Ikuti</button>
+                        </div>
+                        <p id="modalTitle" class="text-sm font-medium line-clamp-2"></p>
+                        <p id="modalDesc" class="text-xs text-neutral-400 mt-1 line-clamp-2"></p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="text-xs text-green-400 bg-green-500/10 px-2 py-0.5 rounded-full" id="modalCategory"></span>
+                            <span id="modalDuration" class="text-xs text-neutral-500"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:flex flex-col w-80 bg-neutral-900/50 border border-neutral-800/50 rounded-2xl overflow-hidden max-h-[85vh]">
+                    <div class="flex border-b border-neutral-800/50">
+                        <button class="flex-1 py-3 text-sm font-medium text-green-500 border-b-2 border-green-500" onclick="switchModalTab('comments', this)">Komentar</button>
+                        <button class="flex-1 py-3 text-sm font-medium text-neutral-500 border-b-2 border-transparent hover:text-neutral-300" onclick="switchModalTab('related', this)">Terkait</button>
+                    </div>
+                    <div id="commentsPanel" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+                    <div id="relatedPanel" class="hidden flex-1 overflow-y-auto p-4 space-y-3"></div>
+                    <div class="p-3 border-t border-neutral-800/50 flex items-center gap-2">
+                        <img src="https://picsum.photos/seed/agritok-user/80/80.jpg" class="w-8 h-8 rounded-full object-cover" alt="">
+                        <input type="text" placeholder="Tulis komentar..." class="flex-1 bg-neutral-800 rounded-full px-4 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-green-500/30" onkeypress="if(event.key==='Enter')postComment(this)">
+                        <button onclick="postComment(this.previousElementSibling)" class="w-8 h-8 flex items-center justify-center rounded-full text-green-500 hover:bg-green-500/10 transition-colors">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:hidden absolute right-2 bottom-24 flex flex-col items-center gap-4">
+                <button onclick="toggleLikeModal()" class="flex flex-col items-center gap-1" id="modalLikeBtn">
+                    <div class="w-11 h-11 rounded-full bg-neutral-800/80 flex items-center justify-center backdrop-blur-sm">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[10px]" id="modalLikeCount">0</span>
+                </button>
+                <button class="flex flex-col items-center gap-1">
+                    <div class="w-11 h-11 rounded-full bg-neutral-800/80 flex items-center justify-center backdrop-blur-sm">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[10px]" id="modalCommentCount">0</span>
+                </button>
+                <button onclick="toggleSaveModal()" class="flex flex-col items-center gap-1" id="modalSaveBtn">
+                    <div class="w-11 h-11 rounded-full bg-neutral-800/80 flex items-center justify-center backdrop-blur-sm">
+                        <i data-lucide="bookmark" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[10px]">Simpan</span>
+                </button>
+                <button onclick="shareVideo()" class="flex flex-col items-center gap-1">
+                    <div class="w-11 h-11 rounded-full bg-neutral-800/80 flex items-center justify-center backdrop-blur-sm">
+                        <i data-lucide="share-2" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[10px]">Bagikan</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPLOAD MODAL -->
+    <div id="uploadModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 modal-backdrop" onclick="closeUploadModal()"></div>
+        <div class="relative h-full flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-neutral-900 border border-neutral-800/50 rounded-2xl w-full max-w-lg my-8 overflow-hidden fade-in-up">
+                <div class="flex items-center justify-between p-5 border-b border-neutral-800/50 sticky top-0 bg-neutral-900 z-10">
+                    <h3 class="text-lg font-semibold">Upload Video</h3>
+                    <button onclick="closeUploadModal()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-800 transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div id="dropZone" class="border-2 border-dashed border-neutral-700 hover:border-green-500/50 rounded-xl p-8 text-center cursor-pointer transition-colors" onclick="document.getElementById('fileInput').click()">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/10 flex items-center justify-center">
+                            <i data-lucide="upload-cloud" class="w-8 h-8 text-green-500"></i>
+                        </div>
+                        <p class="text-sm font-medium">Seret video atau klik untuk upload</p>
+                        <p class="text-xs text-neutral-500 mt-2">MP4, WebM • Maks 10 menit • Maks 500MB</p>
+                        <input type="file" id="fileInput" class="hidden" accept="video/*" onchange="handleFileSelect(this)">
+                    </div>
+                    <div id="filePreview" class="hidden bg-neutral-800/50 rounded-xl p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center">
+                            <i data-lucide="film" class="w-5 h-5 text-green-500"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium truncate" id="fileName"></p>
+                            <p class="text-xs text-neutral-500" id="fileSize"></p>
+                        </div>
+                        <button onclick="removeFile()" class="text-neutral-500 hover:text-red-500 transition-colors">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div>
+                        <label class="text-xs text-neutral-400 block mb-2">Judul Video *</label>
+                        <input type="text" id="videoTitle" placeholder="Contoh: Cara Menanam Padi Organik" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-green-500/50 transition-colors">
+                    </div>
+                    <div>
+                        <label class="text-xs text-neutral-400 block mb-2">Deskripsi</label>
+                        <textarea id="videoDesc" rows="3" placeholder="Jelaskan isi video pertanian kamu..." class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-green-500/50 transition-colors resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="text-xs text-neutral-400 block mb-2">Kategori *</label>
+                        <select id="videoCategory" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-green-500/50 transition-colors">
+                            <option value="">Pilih Kategori</option>
+                            <option value="teknik">🔧 Teknik Bertani</option>
+                            <option value="panen">🌾 Tips Panen</option>
+                            <option value="organik">🌿 Pertanian Organik</option>
+                            <option value="ternak">🐄 Peternakan</option>
+                            <option value="hidroponik">💧 Hidroponik</option>
+                            <option value="alat">⚙️ Alat & Mesin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-neutral-400 block mb-2">Tag (pisahkan dengan koma)</label>
+                        <input type="text" id="videoTags" placeholder="padi, organik, jawa-barat" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-green-500/50 transition-colors">
+                    </div>
+                    <div>
+                        <label class="text-xs text-neutral-400 block mb-2">Lokasi</label>
+                        <input type="text" id="videoLocation" placeholder="Contoh: Subang, Jawa Barat" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-green-500/50 transition-colors">
+                    </div>
+                </div>
+                <div class="p-5 border-t border-neutral-800/50 flex items-center justify-end gap-3 sticky bottom-0 bg-neutral-900">
+                    <button onclick="closeUploadModal()" class="px-6 py-2.5 rounded-xl bg-neutral-800 text-sm font-medium hover:bg-neutral-700 transition-colors">Batal</button>
+                    <button onclick="submitVideo()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-green-600 to-lime-600 text-white text-sm font-semibold hover:from-green-500 hover:to-lime-500 transition-all">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAT MODAL -->
+    <div id="chatModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 modal-backdrop" onclick="closeChat()"></div>
+        <div class="relative h-full flex items-center justify-center p-0 lg:p-4">
+            <div class="bg-neutral-900 border border-neutral-800/50 w-full h-full lg:max-w-4xl lg:h-[85vh] lg:rounded-2xl overflow-hidden flex flex-col lg:flex-row fade-in-up">
+
+                <!-- Chat List -->
+                <div id="chatListPanel" class="w-full lg:w-80 border-r border-neutral-800/50 flex flex-col shrink-0">
+                    <div class="p-4 border-b border-neutral-800/50 flex items-center justify-between">
+                        <h3 class="text-lg font-semibold">Chat Komunitas</h3>
+                        <button onclick="closeChat()" class="lg:hidden w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-800">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="p-3 border-b border-neutral-800/50">
+                        <div class="relative">
+                            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500"></i>
+                            <input type="text" placeholder="Cari grup atau petani..." class="w-full bg-neutral-800 rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-green-500/30" oninput="filterChats(this.value)">
+                        </div>
+                    </div>
+                    <div id="chatList" class="flex-1 overflow-y-auto"></div>
+                </div>
+
+                <!-- Chat Window -->
+                <div id="chatWindow" class="flex-1 flex flex-col min-w-0">
+                    <!-- Chat Header -->
+                    <div id="chatHeader" class="p-4 border-b border-neutral-800/50 flex items-center gap-3 bg-neutral-900/80 backdrop-blur-xl">
+                        <button onclick="backToChatList()" class="lg:hidden w-8 h-8 flex items-center justify-center rounded-full hover:bg-neutral-800">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </button>
+                        <img id="chatPartnerAvatar" src="" class="w-10 h-10 rounded-full object-cover border-2 border-green-500/30" alt="">
+                        <div class="flex-1 min-w-0">
+                            <p id="chatPartnerName" class="text-sm font-semibold truncate"></p>
+                            <p id="chatPartnerStatus" class="text-xs text-green-400 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span>
+                                <span id="chatMemberCount">234 anggota</span> • Online
+                            </p>
+                        </div>
+                        <button class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-neutral-800 transition-colors">
+                            <i data-lucide="phone" class="w-4 h-4 text-neutral-400"></i>
+                        </button>
+                        <button class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-neutral-800 transition-colors">
+                            <i data-lucide="video" class="w-4 h-4 text-neutral-400"></i>
+                        </button>
+                        <button onclick="closeChat()" class="hidden lg:flex w-9 h-9 items-center justify-center rounded-full hover:bg-neutral-800 transition-colors">
+                            <i data-lucide="x" class="w-4 h-4 text-neutral-400"></i>
+                        </button>
+                    </div>
+
+                    <!-- Messages -->
+                    <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#0a0a0a]"></div>
+
+                    <!-- Typing Indicator -->
+                    <div id="typingIndicator" class="hidden px-4 pb-2">
+                        <div class="inline-flex items-center gap-2 bg-neutral-800 rounded-full px-3 py-2">
+                            <span class="text-xs text-neutral-400">Pak Dedi sedang mengetik</span>
+                            <div class="flex gap-1">
+                                <span class="typing-dot w-1.5 h-1.5 bg-neutral-400 rounded-full"></span>
+                                <span class="typing-dot w-1.5 h-1.5 bg-neutral-400 rounded-full"></span>
+                                <span class="typing-dot w-1.5 h-1.5 bg-neutral-400 rounded-full"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Replies -->
+                    <div id="quickReplies" class="px-4 py-2 flex gap-2 overflow-x-auto scrollbar-hide border-t border-neutral-800/50">
+                        <button onclick="sendQuickReply('Selamat pagi semuanya! 👋')" class="shrink-0 px-3 py-1.5 rounded-full bg-neutral-800 text-xs text-neutral-300 hover:bg-green-500/20 hover:text-green-400 transition-colors">Selamat pagi 👋</button>
+                        <button onclick="sendQuickReply('Boleh minta tipsnya?')" class="shrink-0 px-3 py-1.5 rounded-full bg-neutral-800 text-xs text-neutral-300 hover:bg-green-500/20 hover:text-green-400 transition-colors">Minta tips</button>
+                        <button onclick="sendQuickReply('Terima kasih infonya! 🙏')" class="shrink-0 px-3 py-1.5 rounded-full bg-neutral-800 text-xs text-neutral-300 hover:bg-green-500/20 hover:text-green-400 transition-colors">Terima kasih 🙏</button>
+                        <button onclick="sendQuickReply('Bagi pengalaman dong')" class="shrink-0 px-3 py-1.5 rounded-full bg-neutral-800 text-xs text-neutral-300 hover:bg-green-500/20 hover:text-green-400 transition-colors">Bagi pengalaman</button>
+                    </div>
+
+                    <!-- Input -->
+                    <div class="p-3 border-t border-neutral-800/50 flex items-center gap-2 bg-neutral-900">
+                        <button class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-neutral-800 transition-colors shrink-0">
+                            <i data-lucide="image" class="w-4 h-4 text-neutral-400"></i>
+                        </button>
+                        <button class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-neutral-800 transition-colors shrink-0">
+                            <i data-lucide="paperclip" class="w-4 h-4 text-neutral-400"></i>
+                        </button>
+                        <input id="chatInput" type="text" placeholder="Ketik pesan..." class="flex-1 bg-neutral-800 rounded-full px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-green-500/30" onkeypress="if(event.key==='Enter')sendMessage()">
+                        <button onclick="sendMessage()" class="w-9 h-9 flex items-center justify-center rounded-full bg-gradient-to-r from-green-600 to-lime-600 hover:from-green-500 hover:to-lime-500 transition-all shrink-0">
+                            <i data-lucide="send" class="w-4 h-4 text-white"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="chatEmpty" class="hidden flex-1 flex-col items-center justify-center p-8 text-center">
+                    <div class="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="message-square" class="w-10 h-10 text-green-500"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold">Pilih Chat untuk Mulai</h3>
+                    <p class="text-neutral-500 text-sm mt-2">Bergabunglah dengan grup komunitas atau chat langsung dengan petani lain</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH MODAL - Mobile -->
+    <div id="searchModal" class="fixed inset-0 z-50 hidden lg:hidden">
+        <div class="absolute inset-0 bg-black/90 modal-backdrop" onclick="closeSearchModal()"></div>
+        <div class="relative bg-neutral-900 w-full max-h-full">
+            <div class="sticky top-0 bg-neutral-900 border-b border-neutral-800/50 p-4 flex items-center gap-3">
+                <div class="flex-1 relative">
+                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500"></i>
+                    <input id="mobileSearchInput" type="text" placeholder="Cari video pertanian..." class="w-full bg-neutral-800 border border-neutral-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-green-500/50" autofocus oninput="handleMobileSearch(this.value)">
+                </div>
+                <button onclick="closeSearchModal()" class="text-neutral-400 hover:text-white text-sm">Batal</button>
+            </div>
+            <div id="mobileSearchResults" class="p-4 space-y-3 overflow-y-auto max-h-[80vh]"></div>
+        </div>
+    </div>
+
+    <script>
+        // =================== IMAGE KEYWORDS ===================
+        // Gambar disesuaikan dengan judul video menggunakan keyword relevan
+        function getImgUrl(keywords, seed, w = 400, h = 500) {
+            return `https://loremflickr.com/${w}/${h}/${keywords}?lock=${seed}`;
+        }
+        function getAvatarUrl(seed) {
+            return `https://loremflickr.com/80/80/farmer,portrait?lock=${seed}`;
+        }
+
+        // =================== VIDEO DATA ===================
+        const videosData = [
+            { 
+                id: 1, 
+                title: "Cara Menanam Padi Organik Hasil melimpah", 
+                 image: "https://1.bp.blogspot.com/-QE5GhYP62WQ/V--S8uyXwzI/AAAAAAAAAJI/rG6flk5yG3Us_DarPTY0QPV6l5_e6e_NgCPcB/s1600/padi-unggul-ok.jpg",
+                youtube: "https://www.youtube.com/embed/Du75H0VzFgs",
+                category: "organik", 
+                author: "Pak Wayan", 
+                location: "Tabanan, Bali", 
+                views: "125K", likes: 8920, comments: 342, duration: "2:45",
+                desc: "Teknik menanam padi organik tanpa pestisida kimia yang sudah terbukti meningkatkan hasil panen hingga 30%."
+            },
+            { 
+                id: 2, 
+                title: "Tutorial Hidroponik Selada untuk Pemula",
+                image: "https://jagadtani.com/uploads/gallery/2021/11/budidaya-selada-hidroponik-cuan-daa66db18e.jpg", 
+                youtube: "https://www.youtube.com/embed/F5FyipXTb_g",
+                category: "hidroponik", 
+                author: "Ibu Sari", 
+                location: "Bandung, Jawa Barat", 
+                views: "89K", likes: 6540, comments: 218, duration: "3:12",
+                desc: "Panduan lengkap memulai hidroponik selada dengan sistem NFT untuk pemula."
+            },
+            { 
+                id: 3, 
+                title: "Panen Raya Cabai Rawit Hibrida", 
+                image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJM3DzxNij2FgXno-YpNCDIcAFpb2HTVNs1foRziSkFxmB82tv5Eimvc3HKXg-0PeVpyoXolCSoubuORNV50t3E2QXE_Tcgw8wIGIj7rbuQahsRL3tmhDvkkXCvKbDA7BeL-vGf2AE8Gw/h993-rw/jual-benih-cabai-rawit-hibrida-f1-maruti-di-medan.jpg",
+                youtube: "https://www.youtube.com/embed/DtCgCjLgcGQ",
+                category: "panen", 
+                author: "Mas Dedi", 
+                location: "Lumajang, Jawa Timur", 
+                views: "234K", likes: 12300, comments: 567, duration: "1:58",
+                desc: "Hasil panen cabai rawit hibrida varietas TM999 di lahan 2 hektar."
+            },
+            { 
+                id: 4, 
+                title: "Perawatan Sapi Perah agar Produksi Optimal", 
+                image: "https://tse3.mm.bing.net/th/id/OIP.t51uxCz8UH5TEe6WkXd8KAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                youtube: "https://www.youtube.com/embed/9ynowcy-GRo",
+                category: "ternak", 
+                author: "Pak Haji", 
+                location: "Garut, Jawa Barat", 
+                views: "67K", likes: 4320, comments: 189, duration: "4:20",
+                desc: "Tips merawat sapi perah agar produksi susu meningkat dan hewan sehat."
+            },
+            { 
+                id: 5, 
+                title: "Teknik Okulasi Mangga Superwenak", 
+                image: "https://tse4.mm.bing.net/th/id/OIP.AhZURuJx4IaYgtQ497w3YwHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                youtube: "https://www.youtube.com/embed/0UqPY4JFHu4",
+                category: "teknik", 
+                author: "Kang Yanto", 
+                location: "Probolinggo, Jawa Timur", 
+                views: "178K", likes: 9870, comments: 423, duration: "3:55",
+                desc: "Cara okulasi mangga superwenak yang mudah dan tingkat keberhasilan tinggi."
+            },
+            { 
+                id: 6, 
+                title: "Membuat Pupuk Kompos dari Sampah Rumah Tangga", 
+                image: "https://www.kampustani.com/wp-content/uploads/2020/06/Cara-Membuat-Pupuk-Kompos-dari-Sampah-Rumah-Tangga.jpg",
+                youtube: "https://www.youtube.com/embed/0qfGNQ499JA",
+                category: "organik", 
+                author: "Bu Ratna", 
+                location: "Yogyakarta", 
+                views: "312K", likes: 15600, comments: 789, duration: "5:10",
+                desc: "Memanfaatkan sampah rumah tangga menjadi pupuk kompos berkualitas tinggi."
+            },
+            { 
+                id: 7, 
+                title: "Review Traktor Mini Kubota Terbaru 2024", 
+                image: "https://tse2.mm.bing.net/th/id/OIP.-OKBUs25xCuPNyv4vSb_VQHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                youtube: "https://www.youtube.com/embed/QTzDmhQ0nP4",
+                category: "alat", 
+                author: "Pak Agus", 
+                location: "Klaten, Jawa Tengah", 
+                views: "45K", likes: 2340, comments: 156, duration: "6:30",
+                desc: "Review lengkap traktor mini Kubota tipe terbaru, cocok untuk sawah sempit."
+            },
+            { 
+                id: 8, 
+                title: "Komunitas Tani Muda Sleman Berkumpul",
+                image: "https://tse4.mm.bing.net/th/id/OIP.zxXVK77jF-_EmzIcGdLrpgHaEj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                youtube: "https://www.youtube.com/embed/QTzDmhQ0nP4", 
+                category: "teknik", 
+                author: "Tani Muda ID", 
+                location: "Sleman, Yogyakarta", 
+                views: "56K", likes: 3450, comments: 234, duration: "2:15",
+                desc: "Dokumentasi pertemuan komunitas tani muda Sleman membahas pertanian berkelanjutan."
+            },
+            { 
+                id: 9, 
+                title: "Cara Bertanam Jahe Merah di Polybag",
+                image: "https://tse3.mm.bing.net/th/id/OIP.4oOqTpbC0o03hHa0ocJOZwHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", 
+                youtube: "https://www.youtube.com/embed/mIULejz1ZSU",
+                category: "teknik", 
+                author: "Ibu Wulan", 
+                location: "Bogor, Jawa Barat", 
+                views: "198K", likes: 10200, comments: 456, duration: "3:28",
+                desc: "Bertanam jahe merah di lahan sempit menggunakan polybag, hasilnya tetap optimal."
+            },
+            { 
+                id: 10, 
+                title: "Panen Ikan Lele Sangkuriang Kolam Terpal", 
+                image: "https://tse1.mm.bing.net/th/id/OIP.G6yUyC7uq1QiR8sjvMzBWwHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+                youtube: "https://www.youtube.com/embed/31tKSF_LaQs",
+                category: "ternak", 
+                author: "Pak Usman", 
+                location: "Tasikmalaya, Jawa Barat", 
+                views: "87K", likes: 5670, comments: 289, duration: "4:02",
+                desc: "Panen ikan lele sangkuriang dari kolam terpal setelah 3 bulan pemeliharaan."
+            },
+            { 
+                id: 11, 
+                title: "Sistem Irigasi Tetes Hemat Air untuk Kebun", 
+                image: "https://indomgb.s3.amazonaws.com/wp-content/uploads/2020/07/22050002/5B-irigasi-tetes-holtikultura-sikka.jpg",
+                youtube: "https://www.youtube.com/embed/tAQ4anSlpIQ",
+                category: "alat", 
+                author: "Mas Rizal", 
+                location: "Malang, Jawa Timur", 
+                views: "73K", likes: 4120, comments: 198, duration: "5:45",
+                desc: "Pemasangan sistem irigasi tetes yang hemat air hingga 60% untuk kebun sayur."
+            },
+            { 
+                id: 12, 
+                title: "Menanam Sawi Hidroponik dalam 30 Hari", 
+                image: "https://pennyu.co.id/wp-content/uploads/2024/08/budidaya-tanaman-hidroponik.jpg",
+                youtube: "https://www.youtube.com/embed/WGHtWz_KIk8",
+                category: "hidroponik", 
+                author: "Ibu Ayu", 
+                location: "Denpasar, Bali", 
+                views: "156K", likes: 8430, comments: 367, duration: "2:50",
+                desc: "Tutorial lengkap menanam sawi hijau secara hidroponik dari benih hingga panen."
+            },
+            { 
+                id: 13, 
+                title: "Teknik Stek Batang Tanaman Buah", 
+                image: "https://cdn.utakatikotak.com/20201025/20201025_075522stek.jpg",
+                youtube: "https://www.youtube.com/embed/haHP9CGEmTU",
+                category: "teknik", 
+                author: "Pak Bambang", 
+                location: "Batu, Jawa Timur", 
+                views: "91K", likes: 5230, comments: 245, duration: "3:40",
+                desc: "Cara stek batang yang benar untuk tanaman buah seperti alpukat dan mangga."
+            },
+            { 
+                id: 14, 
+                title: "Tips Meningkatkan Kualitas Hasil Panen", 
+                image: "https://asset.kompas.com/crops/V-01zZLW6L213QV-i2W4gZ3s-Dc=/0x0:1000x667/1200x800/data/photo/2022/09/19/6327e2b3a4373.jpg",
+                youtube: "https://www.youtube.com/embed/G1MjF639DrY",
+                category: "panen", 
+                author: "Pak Surya", 
+                location: "Subang, Jawa Barat", 
+                views: "203K", likes: 11400, comments: 512, duration: "4:15",
+                desc: "Rahasia meningkatkan kualitas hasil panen agar harga jual lebih tinggi di pasar."
+            },
+            { 
+                id: 15, 
+                title: "Budidaya Jamur Tiram Putih di Rumah", 
+                image: "https://www.kampustani.com/wp-content/uploads/2019/01/Cara-Budidaya-Jamur-Tiram-Untuk-Pemula.jpg",
+                youtube: "https://www.youtube.com/embed/FCWlKf0TD_Q",
+                category: "teknik", 
+                author: "Mas Hendra", 
+                location: "Magelang, Jawa Tengah", 
+                views: "134K", likes: 7890, comments: 345, duration: "3:30",
+                desc: "Cara budidaya jamur tiram putih di rumah dengan media baglog jerami padi."
+            },
+        ];
+
+        // =================== CHAT DATA ===================
+        const chatGroups = [
+            {
+                id: 1,
+                name: "Grup Tani Jawa Barat",
+                members: 234,
+                avatarSeed: 201,
+                lastMessage: "Siap panen besok pagi!",
+                lastTime: "5m",
+                unread: 3,
+                messages: [
+                    { user: "Pak Dedi", text: "Assalamualaikum semuanya, selamat pagi 🌾", time: "07:30", avatarSeed: 3, isMe: false },
+                    { user: "Bu Sari", text: "Waalaikumsalam pagi Pak Dedi, pagi yang cerah nih", time: "07:32", avatarSeed: 2, isMe: false },
+                    { user: "Pak Dedi", text: "Iya bu, cocok banget buat panen. Siap panen besok pagi!", time: "07:35", avatarSeed: 3, isMe: false },
+                    { user: "Pak Wayan", text: "Mantap pak, semoga lancar panennya. Berapa hektar yang dipanen?", time: "07:40", avatarSeed: 1, isMe: false },
+                ]
+            },
+            {
+                id: 2,
+                name: "Grup Hidroponik Indonesia",
+                members: 567,
+                avatarSeed: 202,
+                lastMessage: "Pupuk AB Mix-nya pakai brand apa ya?",
+                lastTime: "12m",
+                unread: 1,
+                messages: [
+                    { user: "Ibu Ayu", text: "Halo teman-teman, saya baru mulai hidroponik. Ada yang bisa kasih tips?", time: "06:45", avatarSeed: 12, isMe: false },
+                    { user: "Mas Rizal", text: "Selamat datang bu! Mulai dari yang mudah dulu, seperti sawi atau kangkung", time: "06:50", avatarSeed: 11, isMe: false },
+                    { user: "Ibu Ayu", text: "Pupuk AB Mix-nya pakai brand apa ya?", time: "07:00", avatarSeed: 12, isMe: false },
+                ]
+            },
+            {
+                id: 3,
+                name: "Grup Peternak Sapi Perah",
+                members: 189,
+                avatarSeed: 203,
+                lastMessage: "Harga susu naik minggu ini Alhamdulillah",
+                lastTime: "1h",
+                unread: 1,
+                messages: [
+                    { user: "Pak Haji", text: "Selamat pagi rekan peternak, semoga sehat semua", time: "06:00", avatarSeed: 4, isMe: false },
+                    { user: "Pak Usman", text: "Pagi pak haji, sehat alhamdulillah. Kabar sapinya gimana?", time: "06:15", avatarSeed: 10, isMe: false },
+                    { user: "Pak Haji", text: "Alhamdulillah sehat semua, produksi susu juga lancar", time: "06:20", avatarSeed: 4, isMe: false },
+                    { user: "Pak Haji", text: "Harga susu naik minggu ini Alhamdulillah 🐄", time: "06:25", avatarSeed: 4, isMe: false },
+                ]
+            },
+            {
+                id: 4,
+                name: "Pak Wayan",
+                members: 1,
+                isDirect: true,
+                avatarSeed: 1,
+                lastMessage: "Terima kasih tutorialnya sangat membantu",
+                lastTime: "3h",
+                unread: 0,
+                messages: [
+                    { user: "Pak Wayan", text: "Halo, saya lihat video tutorial padi organiknya", time: "04:00", avatarSeed: 1, isMe: false },
+                    { user: "Me", text: "Halo pak, terima kasih sudah menonton!", time: "04:05", isMe: true },
+                    { user: "Pak Wayan", text: "Terima kasih tutorialnya sangat membantu 🙏", time: "04:10", avatarSeed: 1, isMe: false },
+                ]
+            },
+            {
+                id: 5,
+                name: "Grup Tani Muda Sleman",
+                members: 345,
+                avatarSeed: 204,
+                lastMessage: "Meetup minggu depan di alun-alun ya",
+                lastTime: "5h",
+                unread: 0,
+                messages: [
+                    { user: "Tani Muda ID", text: "Halo para tani muda, meetup minggu depan di alun-alun ya", time: "02:00", avatarSeed: 8, isMe: false },
+                ]
+            },
+            {
+                id: 6,
+                name: "Ibu Ratna",
+                members: 1,
+                isDirect: true,
+                avatarSeed: 6,
+                lastMessage: "Komposnya sudah jadi, mau lihat hasilnya?",
+                lastTime: "1d",
+                unread: 0,
+                messages: [
+                    { user: "Bu Ratna", text: "Komposnya sudah jadi, mau lihat hasilnya?", time: "Kemarin", avatarSeed: 6, isMe: false },
+                ]
+            },
+        ];
+
+        // =================== STATE ===================
+        let currentCategory = 'all';
+        let currentView = 'grid';
+        let displayedCount = 10;
+        let currentModalVideo = null;
+        let currentChatId = null;
+
+        // =================== SPLASH ===================
+        window.addEventListener('load', () => {
+            let progress = 0;
+            const loadBar = document.getElementById('loadBar');
+            const interval = setInterval(() => {
+                progress += Math.random() * 25;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('splash').style.opacity = '0';
+                        setTimeout(() => document.getElementById('splash').style.display = 'none', 700);
+                    }, 400);
+                }
+                loadBar.style.width = progress + '%';
+            }, 300);
+
+            // Simulate chat notification after 8 seconds
+            setTimeout(() => {
+                showChatNotification();
+            }, 8000);
+        });
+
+        // =================== RENDER VIDEOS ===================
+        function renderVideos() {
+            const grid = document.getElementById('videoGrid');
+            const emptyState = document.getElementById('emptyState');
+            const loadMoreSection = document.getElementById('loadMoreSection');
+
+            let filtered = currentCategory === 'all'
+                ? videosData
+                : videosData.filter(v => v.category === currentCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                loadMoreSection.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const toShow = filtered.slice(0, displayedCount);
+            loadMoreSection.classList.toggle('hidden', toShow.length >= filtered.length);
+
+            if (currentView === 'grid') {
+                grid.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 lg:gap-4';
+                grid.innerHTML = toShow.map((v, i) => `
+                    <div class="video-card group cursor-pointer bg-neutral-900/50 border border-neutral-800/30 rounded-xl overflow-hidden hover:border-green-500/30 transition-all duration-300 fade-in-up" style="animation-delay:${i * 50}ms" onclick="openVideoModal(${v.id})">
+                        <div class="relative aspect-[9/12] overflow-hidden bg-neutral-800">
+                            <img src="${v.image}"
+     class="video-thumb w-full h-full object-cover transition-transform duration-700"
+     alt="${v.title}"
+     loading="lazy">
+                                 class="video-thumb w-full h-full object-cover transition-transform duration-700" alt="${v.title}" loading="lazy">
+                            <div class="video-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-3">
+                                <p class="text-xs line-clamp-2 font-medium">${v.desc}</p>
+                            </div>
+                            <div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded-md text-[10px] font-medium">${v.duration}</div>
+                            <div class="absolute bottom-2 left-2 flex items-center gap-1">
+                                <i data-lucide="play" class="w-3 h-3 text-white/80"></i>
+                                <span class="text-[10px] text-white/80">${v.views}</span>
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-xs sm:text-sm font-medium line-clamp-2 leading-snug mb-2 group-hover:text-green-400 transition-colors">${v.title}</h3>
+                            <div class="flex items-center gap-2">
+                                <img src="${getAvatarUrl(v.avatarSeed)}" 
+                                     onerror="this.onerror=null;this.src='https://picsum.photos/seed/agritok-av${v.avatarSeed}/80/80.jpg'" 
+                                     class="w-5 h-5 rounded-full object-cover" alt="${v.author}">
+                                <span class="text-[10px] text-neutral-500 truncate">${v.author}</span>
+                            </div>
+                            <div class="flex items-center gap-3 mt-2">
+                                <span class="flex items-center gap-1 text-[10px] text-neutral-500">
+                                    <i data-lucide="heart" class="w-3 h-3"></i>${formatNumber(v.likes)}
+                                </span>
+                                <span class="flex items-center gap-1 text-[10px] text-neutral-500">
+                                    <i data-lucide="message-circle" class="w-3 h-3"></i>${v.comments}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                grid.className = 'flex flex-col gap-3';
+                grid.innerHTML = toShow.map((v, i) => `
+                    <div class="video-card group cursor-pointer bg-neutral-900/50 border border-neutral-800/30 rounded-xl overflow-hidden hover:border-green-500/30 transition-all duration-300 flex fade-in-up" style="animation-delay:${i * 50}ms" onclick="openVideoModal(${v.id})">
+                        <div class="relative w-32 sm:w-44 shrink-0 overflow-hidden bg-neutral-800">
+                            <img src="${getImgUrl(v.imgKeywords, v.seed, 300, 400)}" 
+                                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/agritok${v.seed}/300/400.jpg'" 
+                                 class="video-thumb w-full h-full object-cover transition-transform duration-700" alt="${v.title}" loading="lazy">
+                            <div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded-md text-[10px] font-medium">${v.duration}</div>
+                        </div>
+                        <div class="flex-1 p-3 sm:p-4 flex flex-col justify-between min-w-0">
+                            <div>
+                                <h3 class="text-sm sm:text-base font-medium line-clamp-2 leading-snug mb-2 group-hover:text-green-400 transition-colors">${v.title}</h3>
+                                <p class="text-xs text-neutral-500 line-clamp-2 hidden sm:block">${v.desc}</p>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <img src="${getAvatarUrl(v.avatarSeed)}" 
+                                     onerror="this.onerror=null;this.src='https://picsum.photos/seed/agritok-av${v.avatarSeed}/80/80.jpg'" 
+                                     class="w-6 h-6 rounded-full object-cover" alt="${v.author}">
+                                <span class="text-xs text-neutral-400">${v.author}</span>
+                                <span class="text-xs text-neutral-600">•</span>
+                                <span class="text-xs text-neutral-500">${v.location}</span>
+                            </div>
+                            <div class="flex items-center gap-4 mt-2">
+                                <span class="flex items-center gap-1 text-xs text-neutral-500"><i data-lucide="eye" class="w-3 h-3"></i>${v.views}</span>
+                                <span class="flex items-center gap-1 text-xs text-neutral-500"><i data-lucide="heart" class="w-3 h-3"></i>${formatNumber(v.likes)}</span>
+                                <span class="flex items-center gap-1 text-xs text-neutral-500"><i data-lucide="message-circle" class="w-3 h-3"></i>${v.comments}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function formatNumber(n) {
+            if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+            return n;
+        }
+
+        // =================== CATEGORY FILTER ===================
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            displayedCount = 10;
+            document.querySelectorAll('.category-tab').forEach(t => {
+                t.classList.remove('active');
+                t.classList.add('bg-neutral-900', 'text-neutral-300');
+            });
+            btn.classList.add('active');
+            btn.classList.remove('bg-neutral-900', 'text-neutral-300');
+            const titleMap = {
+                'all': 'Untuk Anda', 'teknik': 'Teknik Bertani', 'panen': 'Tips Panen',
+                'organik': 'Pertanian Organik', 'ternak': 'Peternakan',
+                'hidroponik': 'Hidroponik', 'alat': 'Alat & Mesin'
+            };
+            document.getElementById('sectionTitle').textContent = titleMap[cat] || 'Untuk Anda';
+            renderVideos();
+        }
+
+        function setView(view) {
+            currentView = view;
+            const gridBtn = document.getElementById('gridViewBtn');
+            const listBtn = document.getElementById('listViewBtn');
+            if (view === 'grid') {
+                gridBtn.classList.add('bg-neutral-900', 'border', 'border-neutral-800', 'text-white');
+                gridBtn.classList.remove('bg-transparent', 'text-neutral-500');
+                listBtn.classList.remove('bg-neutral-900', 'border', 'border-neutral-800', 'text-white');
+                listBtn.classList.add('bg-transparent', 'text-neutral-500');
+            } else {
+                listBtn.classList.add('bg-neutral-900', 'border', 'border-neutral-800', 'text-white');
+                listBtn.classList.remove('bg-transparent', 'text-neutral-500');
+                gridBtn.classList.remove('bg-neutral-900', 'border', 'border-neutral-800', 'text-white');
+                gridBtn.classList.add('bg-transparent', 'text-neutral-500');
+            }
+            renderVideos();
+        }
+
+        function loadMoreVideos() {
+            displayedCount += 5;
+            renderVideos();
+            showToast('Video tambahan dimuat', 'success');
+        }
+
+        // =================== VIDEO MODAL ===================
+        function openVideoModal(id) {
+            const video = videosData.find(v => v.id === id);
+            if (!video) return;
+            currentModalVideo = video;
+
+            document.getElementById("modalYoutube").src = video.youtube + "?autoplay=1";
+            const iframe = document.getElementById("modalYoutube");
+
+            if (video.youtube) {
+                iframe.src = video.youtube + "?autoplay=1";
+            } else {
+                iframe.src = "";
+            }
+            document.getElementById('modalAvatar').src = getAvatarUrl(video.avatarSeed);
+            document.getElementById('modalAvatar').onerror = function() { this.onerror=null; this.src=`https://picsum.photos/seed/agritok-av${video.avatarSeed}/80/80.jpg`; };
+            document.getElementById('modalAuthor').textContent = video.author;
+            document.getElementById('modalLocation').textContent = video.location;
+            document.getElementById('modalTitle').textContent = video.title;
+            document.getElementById('modalDesc').textContent = video.desc;
+            document.getElementById('modalCategory').textContent = getCategoryLabel(video.category);
+            document.getElementById('modalDuration').textContent = video.duration;
+            document.getElementById('modalLikeCount').textContent = formatNumber(video.likes);
+            document.getElementById('modalCommentCount').textContent = video.comments;
+
+            updateModalLikeBtn();
+            updateModalSaveBtn();
+
+            // Generate comments
+            const comments = generateComments(video.id);
+            document.getElementById('commentsPanel').innerHTML = comments.map((c, i) => `
+                <div class="flex gap-3 fade-in-up" style="animation-delay:${i*100}ms">
+                    <img src="${getAvatarUrl(c.avatarSeed)}" 
+                         onerror="this.onerror=null;this.src='https://picsum.photos/seed/agritok-av${c.avatarSeed}/80/80.jpg'" 
+                         class="w-8 h-8 rounded-full object-cover shrink-0" alt="">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-medium">${c.user}</span>
+                            <span class="text-[10px] text-neutral-600">${c.time}</span>
+                        </div>
+                        <p class="text-xs text-neutral-400 mt-1">${c.text}</p>
+                        <div class="flex items-center gap-3 mt-1">
+                            <button class="text-[10px] text-neutral-500 hover:text-white flex items-center gap-1"><i data-lucide="heart" class="w-3 h-3"></i> ${c.likes}</button>
+                            <button class="text-[10px] text-neutral-500 hover:text-white">Balas</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Related videos
+            const related = videosData.filter(v => v.id !== id).slice(0, 4);
+            document.getElementById('relatedPanel').innerHTML = related.map(r => `
+                <div class="flex gap-3 p-2 rounded-xl hover:bg-neutral-800/50 cursor-pointer transition-colors" onclick="openVideoModal(${r.id})">
+                    <img src="${getImgUrl(r.imgKeywords, r.seed, 120, 160)}" 
+                         onerror="this.onerror=null;this.src='https://picsum.photos/seed/agritok${r.seed}/120/160.jpg'" 
+                         class="w-16 h-20 rounded-lg object-cover" alt="">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-medium line-clamp-2">${r.title}</p>
+                        <p class="text-[10px] text-neutral-500 mt-1">${r.author}</p>
+                        <p class="text-[10px] text-neutral-600">${r.views} views</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('videoModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function generateComments(videoId) {
+            const names = ["Bu Ratna", "Pak Darmawan", "Siti Nurhaya", "Mas Budi", "Pak Joko", "Ibu Wati", "Kang Rendi"];
+            const texts = [
+                "MasyaAllah, hasilnya luar biasa! Bisa ajarkan tekniknya?",
+                "Sudah saya praktekkan di sawah saya, hasilnya memuaskan 🌾",
+                "Pupuk organiknya pakai apa kak? Terima kasih 🙏",
+                "Tutorialnya sangat jelas dan mudah dipahami, terima kasih!",
+                "Izin share ke grup tani saya ya pak, sangat bermanfaat",
+                "Kapan-kapan buat video tentang penanganan hama dong kak",
+                "Lokasinya di mana? Boleh berkunjung belajar langsung?"
+            ];
+            const times = ["2 jam lalu", "5 jam lalu", "1 hari lalu", "2 hari lalu", "3 hari lalu"];
+            return Array.from({length: 4}, (_, i) => ({
+                user: names[(videoId + i) % names.length],
+                text: texts[(videoId + i) % texts.length],
+                time: times[i % times.length],
+                likes: Math.floor(Math.random() * 20) + 1,
+                avatarSeed: (videoId + i + 20)
+            }));
+        }
+
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            currentModalVideo = null;
+            document.getElementById("modalYoutube").src = "";
+        }
+
+        function getCategoryLabel(cat) {
+            const map = { 'teknik': '🔧 Teknik', 'panen': '🌾 Panen', 'organik': '🌿 Organik', 'ternak': '🐄 Ternak', 'hidroponik': '💧 Hidroponik', 'alat': '⚙️ Alat' };
+            return map[cat] || cat;
+        }
+
+        function toggleLikeModal() {
+            if (!currentModalVideo) return;
+            currentModalVideo.liked = !currentModalVideo.liked;
+            if (currentModalVideo.liked) currentModalVideo.likes++;
+            else currentModalVideo.likes--;
+            document.getElementById('modalLikeCount').textContent = formatNumber(currentModalVideo.likes);
+            updateModalLikeBtn();
+            showToast(currentModalVideo.liked ? 'Disukai! ❤️' : 'Batal menyukai', currentModalVideo.liked ? 'success' : 'info');
+        }
+
+        function toggleSaveModal() {
+            if (!currentModalVideo) return;
+            currentModalVideo.saved = !currentModalVideo.saved;
+            updateModalSaveBtn();
+            showToast(currentModalVideo.saved ? 'Video disimpan! 📌' : 'Video dihapus dari tersimpan', currentModalVideo.saved ? 'success' : 'info');
+        }
+
+        function updateModalLikeBtn() {
+            const btn = document.getElementById('modalLikeBtn');
+            if (!currentModalVideo) return;
+            if (currentModalVideo.liked) btn.classList.add('text-red-500');
+            else btn.classList.remove('text-red-500');
+        }
+
+        function updateModalSaveBtn() {
+            const btn = document.getElementById('modalSaveBtn');
+            if (!currentModalVideo) return;
+            const span = btn.querySelector('span');
+            if (currentModalVideo.saved) {
+                btn.classList.add('text-yellow-500');
+                if (span) span.textContent = 'Tersimpan';
+            } else {
+                btn.classList.remove('text-yellow-500');
+                if (span) span.textContent = 'Simpan';
+            }
+        }
+
+        function switchModalTab(tab, btn) {
+            const comments = document.getElementById('commentsPanel');
+            const related = document.getElementById('relatedPanel');
+            const tabs = btn.parentElement.querySelectorAll('button');
+            tabs.forEach(t => { t.classList.remove('text-green-500', 'border-green-500'); t.classList.add('text-neutral-500', 'border-transparent'); });
+            btn.classList.remove('text-neutral-500', 'border-transparent');
+            btn.classList.add('text-green-500', 'border-green-500');
+            if (tab === 'comments') { comments.classList.remove('hidden'); related.classList.add('hidden'); }
+            else { comments.classList.add('hidden'); related.classList.remove('hidden'); }
+        }
+
+        function postComment(input) {
+            const text = input.value.trim();
+            if (!text) return;
+            const panel = document.getElementById('commentsPanel');
+            const comment = document.createElement('div');
+            comment.className = 'flex gap-3 chat-message-enter';
+            comment.innerHTML = `
+                <img src="https://picsum.photos/seed/agritok-user/60/60.jpg" class="w-8 h-8 rounded-full object-cover" alt="">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-medium">Pak Tani Jaya</span>
+                        <span class="text-[10px] text-neutral-600">Baru saja</span>
+                    </div>
+                    <p class="text-xs text-neutral-400 mt-1">${text}</p>
+                    <div class="flex items-center gap-3 mt-1">
+                        <button class="text-[10px] text-neutral-500 hover:text-white flex items-center gap-1"><i data-lucide="heart" class="w-3 h-3"></i> 0</button>
+                        <button class="text-[10px] text-neutral-500 hover:text-white">Balas</button>
+                    </div>
+                </div>
+            `;
+            panel.insertBefore(comment, panel.firstChild);
+            input.value = '';
+            lucide.createIcons();
+            showToast('Komentar terkirim! 💬', 'success');
+        }
+
+        function shareVideo() {
+            if (navigator.share && currentModalVideo) {
+                navigator.share({ title: currentModalVideo.title, text: currentModalVideo.desc, url: window.location.href }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(window.location.href).then(() => showToast('Link berhasil disalin! 📋', 'success'));
+            }
+        }
+
+        // =================== UPLOAD MODAL ===================
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            resetUploadForm();
+        }
+
+        function handleFileSelect(input) {
+            const file = input.files[0];
+            if (file) {
+                document.getElementById('fileName').textContent = file.name;
+                document.getElementById('fileSize').textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+                document.getElementById('filePreview').classList.remove('hidden');
+                document.getElementById('dropZone').classList.add('hidden');
+            }
+        }
+
+        function removeFile() {
+            document.getElementById('fileInput').value = '';
+            document.getElementById('filePreview').classList.add('hidden');
+            document.getElementById('dropZone').classList.remove('hidden');
+        }
+
+        function resetUploadForm() {
+            ['videoTitle', 'videoDesc', 'videoCategory', 'videoTags', 'videoLocation'].forEach(id => document.getElementById(id).value = '');
+            removeFile();
+        }
+
+        function submitVideo() {
+            const title = document.getElementById('videoTitle').value.trim();
+            const category = document.getElementById('videoCategory').value;
+            if (!title) { showToast('Judul video harus diisi!', 'error'); return; }
+            if (!category) { showToast('Kategori harus dipilih!', 'error'); return; }
+            showToast('Video berhasil diupload! 🎉', 'success');
+            closeUploadModal();
+            const catKeywords = { 'teknik': 'farming,technique', 'panen': 'harvest,farm', 'organik': 'organic,farm', 'ternak': 'cattle,farm', 'hidroponik': 'hydroponic,vegetable', 'alat': 'tractor,machine' };
+            const newVideo = {
+                id: videosData.length + 1, title, category,
+                author: "Pak Tani Jaya",
+                location: document.getElementById('videoLocation').value || "Indonesia",
+                views: "0", likes: 0, comments: 0, duration: "0:00",
+                imgKeywords: catKeywords[category] || 'farm', seed: Date.now() % 1000,
+                avatarSeed: 99, saved: false, liked: false,
+                desc: document.getElementById('videoDesc').value || ""
+            };
+            videosData.unshift(newVideo);
+            renderVideos();
+        }
+
+        // =================== SEARCH ===================
+        function openSearchModal() {
+            document.getElementById('searchModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => document.getElementById('mobileSearchInput').focus(), 100);
+        }
+
+        function closeSearchModal() {
+            document.getElementById('searchModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function handleSearch(query) {
+            const dropdown = document.getElementById('searchDropdown');
+            if (query.length < 2) { dropdown.classList.add('hidden'); return; }
+            const results = videosData.filter(v =>
+                v.title.toLowerCase().includes(query.toLowerCase()) ||
+                v.author.toLowerCase().includes(query.toLowerCase()) ||
+                v.category.toLowerCase().includes(query.toLowerCase())
+            ).slice(0, 5);
+            if (results.length === 0) {
+                dropdown.innerHTML = '<div class="p-4 text-center text-sm text-neutral-500">Tidak ditemukan</div>';
+            } else {
+                dropdown.innerHTML = results.map(v => `
+                    <div class="flex items-center gap-3 p-3 hover:bg-neutral-800 cursor-pointer transition-colors" onclick="openVideoModal(${v.id}); document.getElementById('searchDropdown').classList.add('hidden');">
+                        <img src="${getImgUrl(v.imgKeywords, v.seed, 80, 100)}" onerror="this.onerror=null;this.src='https://picsum.photos/seed/agritok${v.seed}/80/100.jpg'" class="w-10 h-12 rounded-lg object-cover" alt="">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium truncate">${v.title}</p>
+                            <p class="text-xs text-neutral-500">${v.author} • ${v.views} views</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            dropdown.classList.remove('hidden');
+        }
+
+        function handleMobileSearch(query) {
+            const container = document.getElementById('mobileSearchResults');
+            if (query.length < 2) {
+                container.innerHTML = `
+                    <p class="text-xs text-neutral-600 uppercase tracking-wider">Pencarian Populer</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${['Cara menanam padi', 'Hidroponik pemula', 'Pupuk organik', 'Ternak sapi', 'Panen cabai'].map(t => `<span class="px-3 py-1.5 rounded-full bg-neutral-800 text-xs text-neutral-300 cursor-pointer hover:bg-green-500/20 hover:text-green-400 transition-colors" onclick="document.getElementById('mobileSearchInput').value='${t}'; handleMobileSearch('${t}')">${t}</span>`).join('')}
+                    </div>
+                `;
+                return;
+            }
+            const results = videosData.filter(v => v.title.toLowerCase().includes(query.toLowerCase()) || v.author.toLowerCase().includes(query.toLowerCase()));
+            container.innerHTML = results.length === 0 ? '<div class="text-center py-10 text-neutral-500 text-sm">Tidak ditemukan</div>' : results.map(v => `
+                <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-neutral-800 cursor-pointer transition-colors" onclick="closeSearchModal(); openVideoModal(${v.id});">
+                    <img src="${getImgUrl(v.imgKeywords, v.seed, 80, 100)}" onerror="this.onerror=null;this.src='https://picsum.photos/seed/agritok${v.seed}/80/100.jpg'" class="w-12 h-14 rounded-lg object-cover" alt="">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium truncate">${v.title}</p>
+                        <p class="text-xs text-neutral-500">${v.author} • ${v.views} views</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#searchInput') && !e.target.closest('#searchDropdown')) {
+                document.getElementById('searchDropdown')?.classList.add('hidden');
+            }
+        });
+
+        // =================== SIDEBAR NAV ===================
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (link.dataset.section === 'chat' || link.onclick) return;
+                document.querySelectorAll('.sidebar-link').forEach(l => { l.classList.remove('active'); l.classList.add('text-neutral-400'); });
+                link.classList.add('active');
+                link.classList.remove('text-neutral-400');
+                const section = link.dataset.section;
+                const cat = link.dataset.category;
+                const titleMap = { 'foryou': 'Untuk Anda', 'explore': 'Jelajahi', 'following': 'Mengikuti', 'saved': 'Video Tersimpan', 'myvideos': 'Video Saya' };
+                if (cat) {
+                    currentCategory = cat;
+                    const catTitleMap = { 'teknik': 'Teknik Bertani', 'panen': 'Tips Panen', 'organik': 'Pertanian Organik', 'ternak': 'Peternakan', 'hidroponik': 'Hidroponik', 'alat': 'Alat & Mesin' };
+                    document.getElementById('sectionTitle').textContent = catTitleMap[cat] || 'Untuk Anda';
+                    document.querySelectorAll('.category-tab').forEach(t => {
+                        t.classList.remove('active'); t.classList.add('bg-neutral-900', 'text-neutral-300');
+                        if (t.dataset.cat === cat) { t.classList.add('active'); t.classList.remove('bg-neutral-900', 'text-neutral-300'); }
+                    });
+                } else {
+                    currentCategory = 'all';
+                    document.getElementById('sectionTitle').textContent = titleMap[section] || 'Untuk Anda';
+                    document.querySelectorAll('.category-tab').forEach(t => {
+                        t.classList.remove('active'); t.classList.add('bg-neutral-900', 'text-neutral-300');
+                        if (t.dataset.cat === 'all') { t.classList.add('active'); t.classList.remove('bg-neutral-900', 'text-neutral-300'); }
+                    });
+                }
+                displayedCount = 10;
+                renderVideos();
+            });
+        });
+
+        function switchMobileTab(tab, btn) {
+            document.querySelectorAll('.bottom-nav-link').forEach(l => l.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // =================== CHAT ===================
+        function openChat(chatId = null) {
+            document.getElementById('chatModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            renderChatList();
+            if (chatId) openChatConversation(chatId);
+            else {
+                if (window.innerWidth >= 1024) {
+                    document.getElementById('chatEmpty').classList.remove('hidden');
+                    document.getElementById('chatEmpty').classList.add('flex');
+                    document.getElementById('chatWindow').classList.add('hidden');
+                } else {
+                    document.getElementById('chatListPanel').classList.remove('hidden');
+                    document.getElementById('chatWindow').classList.add('hidden');
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function closeChat() {
+            document.getElementById('chatModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            currentChatId = null;
+        }
+
+        function renderChatList(filter = '') {
+            const list = document.getElementById('chatList');
+            let filtered = chatGroups;
+            if (filter) {
+                filtered = chatGroups.filter(g => g.name.toLowerCase().includes(filter.toLowerCase()));
+            }
+            list.innerHTML = filtered.map(g => `
+                <div class="flex items-center gap-3 p-3 hover:bg-neutral-800/50 cursor-pointer transition-colors border-b border-neutral-800/30 ${currentChatId === g.id ? 'bg-green-500/10' : ''}" onclick="openChatConversation(${g.id})">
+                    <div class="relative shrink-0">
+                        <img src="${getAvatarUrl(g.avatarSeed)}" 
+                             onerror="this.onerror=null;this.src='https://picsum.photos/seed/agritok-av${g.avatarSeed}/80/80.jpg'" 
+                             class="w-12 h-12 rounded-full object-cover" alt="">
+                        ${!g.isDirect ? `<div class="absolute -bottom-0.5 -right-0.5 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center border-2 border-neutral-900"><i data-lucide="users" class="w-2.5 h-2.5 text-white"></i></div>` : ''}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-sm font-medium truncate">${g.name}</p>
+                            <span class="text-[10px] text-neutral-500 shrink-0">${g.lastTime}</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mt-0.5">
+                            <p class="text-xs text-neutral-500 truncate">${g.lastMessage}</p>
+                            ${g.unread > 0 ? `<span class="bg-green-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center shrink-0">${g.unread}</span>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function filterChats(query) { renderChatList(query); }
+
+        function openChatConversation(chatId) {
+            const group = chatGroups.find(g => g.id === chatId);
+            if (!group) return;
+            currentChatId = chatId;
+            group.unread = 0;
+            renderChatList();
+
+            document.getElementById('chatPartnerAvatar').src = getAvatarUrl(group.avatarSeed);
+            document.getElementById('chatPartnerAvatar').onerror = function() { this.onerror=null; this.src=`https://picsum.photos/seed/agritok-av${group.avatarSeed}/80/80.jpg`; };
+            document.getElementById('chatPartnerName').textContent = group.name;
+            document.getElementById('chatMemberCount').textContent = group.isDirect ? 'Online sekarang' : `${group.members} anggota`;
+
+            // Mobile: show chat window, hide list
+            if (window.innerWidth < 1024) {
+                document.getElementById('chatListPanel').classList.add('hidden');
+            }
+            document.getElementById('chatWindow').classList.remove('hidden');
+            document.getElementById('chatWindow').classList.add('flex');
+            document.getElementById('chatEmpty').classList.add('hidden');
+            document.getElementById('chatEmpty').classList.remove('flex');
+
+            renderMessages(group);
+            lucide.createIcons();
+        }
+
+        function backToChatList() {
+            document.getElementById('chatListPanel').classList.remove('hidden');
+            document.getElementById('chatWindow').classList.add('hidden');
+            document.getElementById('chatWindow').classList.remove('flex');
+            currentChatId = null;
+        }
+
+        function renderMessages(group) {
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = group.messages.map(m => {
+                if (m.isMe) {
+                    return `
+                        <div class="flex justify-end chat-message-enter">
+                            <div class="max-w-[75%] lg:max-w-[60%]">
+                                <div class="bg-gradient-to-br from-green-600 to-lime-600 text-white rounded-2xl rounded-br-md px-4 py-2">
+                                    <p class="text-sm">${m.text}</p>
+                                </div>
+                                <p class="text-[10px] text-neutral-500 mt-1 text-right">${m.time}</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="flex gap-2 chat-message-enter">
+                            <img src="${getAvatarUrl(m.avatarSeed)}" 
+                                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/agritok-av${m.avatarSeed}/80/80.jpg'" 
+                                 class="w-8 h-8 rounded-full object-cover shrink-0 self-end" alt="">
+                            <div class="max-w-[75%] lg:max-w-[60%]">
+                                <p class="text-[10px] text-neutral-500 mb-1 ml-1">${m.user}</p>
+                                <div class="bg-neutral-800 text-white rounded-2xl rounded-bl-md px-4 py-2">
+                                    <p class="text-sm">${m.text}</p>
+                                </div>
+                                <p class="text-[10px] text-neutral-500 mt-1 ml-1">${m.time}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text || !currentChatId) return;
+            const group = chatGroups.find(g => g.id === currentChatId);
+            if (!group) return;
+
+            const now = new Date();
+            const time = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+
+            group.messages.push({ user: "Me", text, time, isMe: true });
+            group.lastMessage = text;
+            group.lastTime = "Sekarang";
+            renderMessages(group);
+            renderChatList();
+            input.value = '';
+
+            // Simulate reply
+            setTimeout(() => {
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const replies = [
+                        "Wah menarik tuh, bisa lebih detail?",
+                        "Setuju banget! 🙌",
+                        "Terima kasih infonya pak 👍",
+                        "Saya juga mau coba nih",
+                        "Bagus sekali tipnya, terima kasih! 🌾",
+                        "Iya betul sekali, sudah saya buktikan sendiri",
+                        "Mantap, lanjutkan! 💪"
+                    ];
+                    const replyUser = group.isDirect ? group.name : ["Pak Dedi", "Bu Sari", "Pak Wayan", "Mas Rizal"][Math.floor(Math.random()*4)];
+                    const replyAvatar = group.isDirect ? group.avatarSeed : Math.floor(Math.random()*15)+1;
+                    group.messages.push({ 
+                        user: replyUser, 
+                        text: replies[Math.floor(Math.random()*replies.length)], 
+                        time, 
+                        avatarSeed: replyAvatar, 
+                        isMe: false 
+                    });
+                    group.lastMessage = replyUser + ": " + group.messages[group.messages.length-1].text;
+                    group.lastTime = "Sekarang";
+                    renderMessages(group);
+                    renderChatList();
+                }, 1500);
+            }, 500);
+        }
+
+        function sendQuickReply(text) {
+            document.getElementById('chatInput').value = text;
+            sendMessage();
+        }
+
+        function showTypingIndicator() { document.getElementById('typingIndicator').classList.remove('hidden'); }
+        function hideTypingIndicator() { document.getElementById('typingIndicator').classList.add('hidden'); }
+
+        function showChatNotification() {
+            document.getElementById('chatNotification').classList.remove('hidden');
+            document.getElementById('chatNotification').classList.add('fade-in-up');
+        }
+        function hideChatNotification() {
+            document.getElementById('chatNotification').classList.add('hidden');
+        }
+
+        // =================== TOAST ===================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgMap = { success: 'bg-green-500/10 border-green-500/30', error: 'bg-red-500/10 border-red-500/30', info: 'bg-neutral-800 border-neutral-700' };
+            const iconMap = { success: 'check-circle', error: 'alert-circle', info: 'info' };
+            const colorMap = { success: 'text-green-500', error: 'text-red-500', info: 'text-neutral-400' };
+            toast.className = `toast ${bgMap[type]} border rounded-xl px-4 py-3 flex items-center gap-3 shadow-2xl backdrop-blur-xl min-w-[280px]`;
+            toast.innerHTML = `<i data-lucide="${iconMap[type]}" class="w-4 h-4 ${colorMap[type]} shrink-0"></i><p class="text-sm ${colorMap[type]}">${message}</p>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // =================== KEYBOARD ===================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+                closeUploadModal();
+                closeSearchModal();
+                closeChat();
+            }
+        });
+
+        // =================== DRAG & DROP ===================
+        const dropZone = document.getElementById('dropZone');
+        if (dropZone) {
+            ['dragenter', 'dragover'].forEach(ev => {
+                dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('border-green-500/50', 'bg-green-500/5'); });
+            });
+            ['dragleave', 'drop'].forEach(ev => {
+                dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('border-green-500/50', 'bg-green-500/5'); });
+            });
+            dropZone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer.files;
+                if (files.length) {
+                    document.getElementById('fileInput').files = files;
+                    handleFileSelect(document.getElementById('fileInput'));
+                }
+            });
+        }
+
+        // =================== INIT ===================
+        renderVideos();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
